@@ -282,7 +282,7 @@
       setcount, stat, axisnum,&
       avgMode, stepcount, nnlayers, averagecount
 
-    CHARACTER(128) :: smoothenedCHGCAR
+    CHARACTER(256) :: smoothenedCHGCAR
 
     LOGICAL :: HCF, LDM, LDM_DetectCircling, LDM_ReduceCP, LDM_DensityDescend,LDM_RecordCPRLight, &
       LDM_NRTFGP,LDM_CalcTEMLat,LDM_RecordCPR, LDM_GradMagGrad, LDM_RingAscend, LDM_Trajectories, &
@@ -2578,7 +2578,7 @@
       REAL(q2),DIMENSION(3) :: r
       INTEGER, DIMENSION(4) :: ucpCounts
       INTEGER :: cptnum,n1,j
-      CHARACTER(LEN=128) :: atoms, natoms
+      CHARACTER(LEN=256) :: atoms, natoms
       OPEN(100,FILE=opts%chargefile,STATUS='old',ACTION='read',BLANK='null',PAD='yes')
       IF(opts%in_opt == opts%in_chgcar5) THEN
         DO n1 = 1, 5
@@ -3123,7 +3123,7 @@
       LDM_ReduceCP,LDM_DensityDescend,LDM_RecordCPRLight,&
       LDM_NRTFGP,LDM_CalcTEMLat,LDM_RecordCPR,LDM_GradMagGrad,LDM_RingAscend,LDM_Trajectories)
       TYPE(options_obj) :: opts
-      CHARACTER(128) :: debugFlags
+      CHARACTER(256) :: debugFlags
       INTEGER :: ios
       LOGICAL :: HCF,LDM ! has config file, local debug mode
       LOGICAL :: LDM_RecordCPRLight, LDM_NRTFGP
@@ -3503,7 +3503,7 @@
       INTEGER :: n1,n2,n3,i,j,k
       INTEGER :: avgMode, ios
       INTEGER :: counter
-      CHARACTER(128) :: line
+      CHARACTER(256) :: line
 
       ! These code will be in debug mode in the future
       ! first write the headder of CHGCAR from CHGCAR  

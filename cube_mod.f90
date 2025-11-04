@@ -24,11 +24,12 @@ MODULE cube_mod
 
     TYPE(ions_obj) :: ions
     TYPE(charge_obj) :: chg
-    CHARACTER(LEN=128) :: chargefile
+    CHARACTER(LEN=256) :: chargefile
 
     REAL(q2) :: vol
     REAL(q2), DIMENSION(3) :: dlat, dcar
     INTEGER :: i, n1, n2, n3, d1, d2, d3
+    REAL(q2), PARAMETER :: B2A = 0.529177249_q2
 
     OPEN(100,FILE=chargefile(1:LEN_TRIM(ADJUSTL(chargefile))), &
     &    STATUS='old',ACTION='read')
@@ -45,6 +46,7 @@ MODULE cube_mod
 
     DO i=1,3
       READ(100,*) chg%npts(i),ions%lattice(i,1:3)
+      !ions%lattice(i, :) = ions%lattice(i, :) * B2A
     END DO
     chg%lat2car = TRANSPOSE(ions%lattice)
 
@@ -67,6 +69,7 @@ MODULE cube_mod
     vol = matrix_volume(ions%lattice)
     DO i = 1, ions%nions
       READ(100,*) ions%atomic_num(i),ions%ion_chg(i),ions%r_car(i,:)
+      !ions%r_car(i,:) = ions%r_car(i, :) * B2A
       ions%r_dir(i,:) = MATMUL(ions%car2dir,ions%r_car(i,:)-chg%org_car(:))
     END DO
 
@@ -139,8 +142,8 @@ MODULE cube_mod
 
     TYPE(ions_obj) :: ions
     TYPE(charge_obj) :: chg
-    CHARACTER(LEN=128) :: chargefile
-    CHARACTER(LEN=128) :: cubefile
+    CHARACTER(LEN=256) :: chargefile
+    CHARACTER(LEN=256) :: cubefile
     
     INTEGER :: i,n1,n2,n3
     REAL(q2),DIMENSION(3,3) :: voxel

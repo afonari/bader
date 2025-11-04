@@ -7,7 +7,7 @@
     IMPLICIT NONE
 
     TYPE :: options_obj
-      CHARACTER(LEN=128) :: chargefile, refchgfile
+      CHARACTER(LEN=256) :: chargefile, refchgfile
       REAL(q2) :: badertol, stepsize, vacval 
       INTEGER :: out_opt, out_auto = 0, out_cube = 1, out_chgcar4 = 2, out_chgcar5 = 3
       INTEGER :: in_opt, in_auto = 0, in_cube = 1, in_chgcar = 2, in_chgcar4 = 3,in_chgcar5 = 4
@@ -60,8 +60,8 @@
       LOGICAL :: readchgflag
       INTEGER :: n, i, ip, m, it
       INTEGER :: sel, itmp, istart, iend
-      CHARACTER(LEN=128) :: p
-      CHARACTER*128 :: inc
+      CHARACTER(LEN=256) :: p
+      CHARACTER*256 :: inc
       INTEGER :: COMMAND_ARGUMENT_COUNT
 
 ! Default values

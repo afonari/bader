@@ -29,7 +29,7 @@ MODULE io_mod
     TYPE(charge_obj) :: chg
     TYPE(options_obj) :: opts
 
-    CHARACTER(LEN=128) :: chargefile
+    CHARACTER(LEN=256) :: chargefile
     CHARACTER(LEN=7) :: text1,text2
     INTEGER :: cr,count_max,t1,t2,it1,it2
 
@@ -83,7 +83,7 @@ MODULE io_mod
     TYPE(charge_obj) :: chg
     TYPE(options_obj) :: opts
 
-    CHARACTER(LEN=128) :: chargefile
+    CHARACTER(LEN=256) :: chargefile
     INTEGER :: cr,count_max,t1,t2
 
     CALL SYSTEM_CLOCK(t1,cr,count_max)
@@ -111,7 +111,7 @@ MODULE io_mod
     TYPE(charge_obj) :: chg
     TYPE(options_obj) :: opts
 
-    CHARACTER(LEN=128) :: chargefile
+    CHARACTER(LEN=256) :: chargefile
 
     IF ( opts%out_opt == opts%out_auto ) THEN
       ! write output file as the same type as input

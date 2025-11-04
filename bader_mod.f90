@@ -774,7 +774,7 @@ MODULE bader_mod
     TYPE(charge_obj) :: tmp
     INTEGER :: atomnum, badercur, tenths_done, t1, t2, cr, count_max
     INTEGER :: n1, n2, n3
-    CHARACTER(LEN=128) :: atomfilename
+    CHARACTER(LEN=256) :: atomfilename
     
     CALL SYSTEM_CLOCK(t1, cr,count_max)
 
@@ -835,7 +835,7 @@ MODULE bader_mod
     INTEGER :: tenths_done, t1, t2, cr, count_max
     INTEGER :: n1, n2, n3
     INTEGER, DIMENSION(bdr%nvols) :: rck
-    CHARACTER(LEN=128) :: atomfilename
+    CHARACTER(LEN=256) :: atomfilename
 
     CALL SYSTEM_CLOCK(t1, cr, count_max)
 
@@ -906,7 +906,7 @@ MODULE bader_mod
     INTEGER :: n1, n2, n3, i, j, b, ik, sc, cc
     INTEGER :: tenths_done, t1, t2, cr, count_max
     INTEGER, DIMENSION(bdr%nvols) :: rck
-    CHARACTER(LEN=128) :: atomfilename
+    CHARACTER(LEN=256) :: atomfilename
 
     CALL SYSTEM_CLOCK(t1,cr,count_max)
 
@@ -978,7 +978,7 @@ MODULE bader_mod
     INTEGER :: n1, n2, n3, i, j, b, ik, sc, cc
     INTEGER :: tenths_done, t1, t2, cr, count_max
     INTEGER, DIMENSION(bdr%nvols) :: rck
-    CHARACTER(LEN=128) :: atomfilename
+    CHARACTER(LEN=256) :: atomfilename
 
     CALL SYSTEM_CLOCK(t1, cr, count_max)
 
@@ -1050,7 +1050,7 @@ MODULE bader_mod
     TYPE(charge_obj) :: chg
 
     TYPE(charge_obj) :: tmp
-    CHARACTER(LEN=128) :: atomfilename
+    CHARACTER(LEN=256) :: atomfilename
     INTEGER, DIMENSION(bdr%nvols,2) :: volsig
     INTEGER :: n1, n2, n3, cr, count_max, t1, t2
     INTEGER :: tenths_done, i, bdimsig, bvolnum
@@ -1121,7 +1121,7 @@ MODULE bader_mod
     TYPE(charge_obj) :: chg
 
     TYPE(charge_obj) :: tmp
-    CHARACTER(LEN=128) :: atomfilename
+    CHARACTER(LEN=256) :: atomfilename
     INTEGER, DIMENSION(bdr%nvols,2) :: volsig
     INTEGER :: n1, n2, n3, cr, count_max, t1, t2
     INTEGER :: tenths_done, i, bdimsig, bvolnum
@@ -1191,7 +1191,7 @@ MODULE bader_mod
     TYPE(charge_obj) :: chg
 
     TYPE(charge_obj) :: tmp
-    CHARACTER(LEN=128) :: filename
+    CHARACTER(LEN=256) :: filename
     REAL(q2):: vol
     INTEGER :: n1, n2, n3
 
@@ -1241,7 +1241,7 @@ MODULE bader_mod
     TYPE(charge_obj) :: chg
 
     TYPE(charge_obj) :: tmp
-    CHARACTER(LEN=128) :: filename
+    CHARACTER(LEN=256) :: filename
     REAL(q2):: vol
     INTEGER :: n1, n2, n3
 
